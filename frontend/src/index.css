@@ -1,0 +1,189 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: #a7f3d0;
+    color: #064e3b;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900
+      placeholder:text-slate-400 outline-none transition-all duration-200
+      focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:shadow-sm;
+  }
+
+  .input-field-partner {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900
+      placeholder:text-slate-400 outline-none transition-all duration-200
+      focus:border-partner-500 focus:ring-2 focus:ring-partner-500/20 focus:shadow-sm;
+  }
+
+  .input-field-admin {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900
+      placeholder:text-slate-400 outline-none transition-all duration-200
+      focus:border-admin-500 focus:ring-2 focus:ring-admin-500/20 focus:shadow-sm;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-5 py-3
+      text-sm font-semibold text-white shadow-sm transition-all duration-200
+      hover:bg-brand-700 hover:shadow-md hover:-translate-y-0.5
+      active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+  }
+
+  .btn-partner {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-partner-600 px-5 py-3
+      text-sm font-semibold text-white shadow-sm transition-all duration-200
+      hover:bg-partner-700 hover:shadow-md hover:-translate-y-0.5
+      active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+  }
+
+  .btn-admin {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 py-3
+      text-sm font-semibold text-white shadow-sm transition-all duration-200
+      hover:bg-admin-700 hover:shadow-md hover:-translate-y-0.5
+      active:scale-[0.98]
+      disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200
+      bg-white px-5 py-3 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200
+      hover:border-slate-300 hover:bg-slate-50 hover:-translate-y-0.5 active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-200 hover:shadow-soft;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .page-gradient {
+    @apply min-h-screen bg-[radial-gradient(ellipse_at_top,_#ecfdf5_0%,_#f8fafc_45%,_#eef2ff_100%)];
+  }
+
+  .page-gradient-partner {
+    @apply min-h-screen bg-[radial-gradient(ellipse_at_top,_#ecfeff_0%,_#f8fafc_45%,_#eef2ff_100%)];
+  }
+
+  .page-gradient-admin {
+    @apply min-h-screen bg-[radial-gradient(ellipse_at_top,_#eef2ff_0%,_#f8fafc_45%,_#f1f5f9_100%)];
+  }
+
+  .dashboard-bg {
+    @apply min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-100;
+  }
+
+  .alert-error {
+    @apply rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 animate-fade-in;
+  }
+
+  .alert-success {
+    @apply rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 animate-fade-in;
+  }
+
+  .badge-pending {
+    @apply rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700;
+  }
+
+  .badge-approved {
+    @apply rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-700;
+  }
+
+  .badge-rejected {
+    @apply rounded-full bg-rose-100 px-3 py-1 text-xs font-semibold text-rose-700;
+  }
+
+  .badge-cancelled {
+    @apply rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600;
+  }
+
+  .section-title {
+    @apply text-xl font-bold text-slate-900;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-slate-500;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Leaflet map fix */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
+
+/* Skeleton loading */
+.skeleton {
+  @apply animate-pulse rounded-lg bg-slate-200;
+}
